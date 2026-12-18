@@ -1,0 +1,100 @@
+/* ===== 全局样式：白底为主、简洁清晰 ===== */
+
+:root {
+  --brand: #16a34a; /* 品牌绿 */
+  --excellent: #16a34a; /* 优秀 */
+  --qualified: #2b6cb0; /* 合格 */
+  --failed: #dc2626; /* 不合格 */
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-2: #6b7280;
+  --bg: #f5f7f5;
+  --card-radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Helvetica Neue', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 页面容器 */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* 卡片 */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 通用小工具 */
+.muted {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-tip {
+  text-align: center;
+  color: var(--text-2);
+  padding: 32px 0;
+  font-size: 13px;
+}
+
+/* Element Plus 移动端适配：弹层别顶到屏幕边 */
+.el-picker-panel,
+.el-select-dropdown,
+.el-message-box {
+  max-width: calc(100vw - 24px);
+}
+
+/* 手机竖屏下按钮更大一些 */
+@media (max-width: 768px) {
+  .el-button {
+    min-height: 40px;
+  }
+  .page {
+    padding: 12px;
+  }
+}
