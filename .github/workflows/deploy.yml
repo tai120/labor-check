@@ -31,11 +31,10 @@ jobs:
         run: npm ci
 
       - name: Build
+        # 配置来自仓库内的 .env.production（anon 公开密钥，可随仓库提交）。
+        # 注意：不要在这里用 env 注入同名变量——缺失的 secrets 会变成空字符串，
+        # 反而覆盖 .env.production 里的值。
         run: npm run build
-        env:
-          # 在仓库 Settings → Secrets and variables → Actions 中配置
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

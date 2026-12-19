@@ -69,12 +69,10 @@ npm run dev
    ```
 
 2. 仓库 **Settings → Pages**：Source 选 **GitHub Actions**。
-3. 仓库 **Settings → Secrets and variables → Actions → New repository secret**，添加两个：
-   - `VITE_SUPABASE_URL`：你的 Supabase URL
-   - `VITE_SUPABASE_ANON_KEY`：你的 anon key
+3. 把 Supabase 的 Project URL 和 anon key 填进本仓库的 `.env.production`（anon 是公开密钥，随仓库提交是安全的）。
 4. 之后每次 push 到 `main`，Actions 自动构建并发布，几分钟后线上生效。网址形如 `https://用户名.github.io/labor-check/`。
 
-> 密钥只存在仓库 Secrets 里，构建时注入，不会出现在代码或打包产物里。
+> 不想把配置放进仓库的话，也可以改用仓库 Secrets：在 Settings → Secrets and variables → Actions 添加 `VITE_SUPABASE_URL` 和 `VITE_SUPABASE_ANON_KEY`，构建时环境变量会优先于 `.env.production`。
 
 ## 四、日常使用说明
 
