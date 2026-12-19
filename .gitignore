@@ -5,10 +5,11 @@ node_modules/
 dist/
 dist-ssr/
 
-# 环境变量（含 Supabase 密钥，严禁提交）
+# 本地环境变量（本地 .env 可能含敏感值，严禁提交）
 .env
 .env.local
 .env.*.local
+# 注意：.env.production 不在此列，它只含 anon 公开密钥，有意随仓库提交
 
 # 日志
 *.log
